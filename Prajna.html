@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prajna A — Software Engineering Student</title>
+  <meta name="description" content="Prajna A — Software Engineering Student. Portfolio showcasing skills, projects, education and contact."/>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#6dd3d8; /* pastel teal */
+      --accent-2:#8fd3e6;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 20px rgba(16,24,40,0.06);
+      --radius:16px;
+      --maxw:980px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 400px at 10% 10%, rgba(141,211,230,0.12), transparent 6%),
+        radial-gradient(800px 300px at 90% 90%, rgba(109,211,216,0.08), transparent 6%),
+        var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:20px;
+      min-height:100vh;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      padding:18px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .profile{
+      width:112px;
+      height:112px;
+      border-radius:50%;
+      overflow:hidden;
+      flex:0 0 112px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: 0 8px 24px rgba(109,211,216,0.18);
+      border:4px solid #fff;
+    }
+
+    .profile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .hero{
+      flex:1;
+      min-width:0;
+    }
+
+    h1{
+      margin:0 0 6px 0;
+      font-size:24px;
+      letter-spacing:-0.2px;
+    }
+
+    .title{
+      color:var(--muted);
+      margin:0 0 12px 0;
+      font-weight:600;
+      font-size:13.5px;
+      text-transform:none;
+    }
+
+    p.bio{
+      margin:0;
+      color:#334155;
+      line-height:1.5;
+    }
+
+    .content{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:20px;
+    }
+
+    /* Main column */
+    .card{
+      background:linear-gradient(180deg, #ffffff, #fbfdff);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 12px 0;
+    }
+
+    .h3{
+      font-size:16px;
+      margin:0;
+      color:#0f172a;
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:8px;
+    }
+
+    .skill{
+      padding:8px 12px;
+      background:linear-gradient(180deg, rgba(146, 223, 223, 0.12), rgba(146,223,223,0.06));
+      border-radius:999px;
+      font-size:13px;
+      color:#064e4b;
+      box-shadow: 0 2px 6px rgba(16,24,40,0.04);
+    }
+
+    .projects-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+    .project{
+      padding:12px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff, #fbfdff);
+      border:1px solid rgba(15,23,42,0.04);
+    }
+    .project h4{margin:0 0 6px 0;font-size:15px}
+    .project p{margin:0;color:#475569;font-size:14px;line-height:1.5}
+
+    .edu, .achievements{margin-top:8px; font-size:14px; color:#475569}
+
+    /* Right column */
+    aside{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .contact-list{display:flex;flex-direction:column;gap:8px}
+    .contact-item{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      font-size:14px;
+      color:#0f172a;
+      text-decoration:none;
+    }
+    .contact-item small{color:var(--muted); display:block; font-size:12px}
+
+    .ach-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .ach{padding:8px;border-radius:10px;background:linear-gradient(180deg,#fff,#fcfeff);border:1px solid rgba(15,23,42,0.04);font-size:13px;color:#0f172a}
+
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .content{grid-template-columns:1fr; }
+      header{flex-direction:row;align-items:center}
+      aside{order:2}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted);font-size:13px}
+    .pill{display:inline-block;background:rgba(13,110,116,0.06);padding:6px 10px;border-radius:999px;font-size:12px;color:#064e4b}
+    .links a{display:inline-block;margin-right:10px;color:#0f172a;text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="profile" title="Prajna A — profile image">
+        <!-- Replace the src below with your image filename if different.
+             I used: prajna image.jpg  (keep same folder as this index.html). -->
+        <img src="prajna image.jpg" alt="Prajna A" onerror="this.style.display='none'; showInitials();" id="pfimg">
+        <div id="initials" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px;">PA</div>
+      </div>
+
+      <div class="hero">
+        <h1>Prajna A</h1>
+        <div class="title">Software Engineering Student</div>
+        <p class="bio">
+          A passionate Computer Science and Engineering student with strong interests in software development, system design, and emerging technologies.
+          Dedicated to learning, problem-solving, and building innovative digital solutions for real-world challenges.
+        </p>
+      </div>
+    </header>
+
+    <main class="content">
+      <div>
+        <!-- Skills -->
+        <section class="card" aria-labelledby="skills-title">
+          <div class="section-title">
+            <h3 id="skills-title" class="h3">Skills</h3>
+          </div>
+          <div class="skills" role="list">
+            <span class="skill">Python</span>
+            <span class="skill">Java</span>
+            <span class="skill">C++</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Data Structures & Algorithms</span>
+            <span class="skill">Problem Solving</span>
+            <span class="skill">Critical Thinking</span>
+            <span class="skill">Analytical Skills</span>
+            <span class="skill">Adaptability</span>
+            <span class="skill">Communication</span>
+            <span class="skill">Teamwork</span>
+            <span class="skill">Technical Writing</span>
+          </div>
+
+          <!-- Projects -->
+          <div style="margin-top:18px">
+            <div class="section-title">
+              <h3 class="h3">Projects</h3>
+            </div>
+            <div class="projects-list">
+              <article class="project">
+                <h4>Optimised Doctor Appointment — Scratch</h4>
+                <p>
+                  A scheduling and queue-management prototype built with Scratch to improve patient flow and reduce waiting times.
+                  Implements priority handling and simple logic rules to allocate appointment slots more efficiently — a rapid prototype ideal for early user-testing and classroom demonstrations.
+                </p>
+              </article>
+
+              <article class="project">
+                <h4>Developing a Website — Figma</h4>
+                <p>
+                  A responsive website prototype designed in Figma with focus on clean UI, accessible navigation, and UX-first interactions.
+                  Includes interactive prototypes and design handoff assets intended for implementation with modern frontend stacks.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div style="margin-top:18px">
+            <div class="section-title">
+              <h3 class="h3">Education</h3>
+            </div>
+            <div class="edu">
+              <strong>Software Engineering Degree</strong><br/>
+              Malnad College of Engineering — <span class="muted">2023 &ndash; 2027</span>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div style="margin-top:18px">
+            <div class="section-title">
+              <h3 class="h3">Achievements & Certifications</h3>
+            </div>
+            <div class="ach-list">
+              <div class="ach">Scratch Certification</div>
+              <div class="ach">Figma Certification</div>
+              <div class="ach">Power BI (PBI) Certification</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column / aside -->
+      <aside>
+        <section class="card" aria-labelledby="contact-title">
+          <div class="section-title">
+            <h3 id="contact-title" class="h3">Contact</h3>
+          </div>
+
+          <div class="contact-list">
+            <a class="contact-item" href="tel:+919606961613">
+              <!-- phone icon (inline SVG) -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 16.5v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4h3a2 2 0 0 1 2 1.72c.1.85.34 1.68.7 2.46a2 2 0 0 1-.45 2.11L9.9 12.9a14.2 14.2 0 0 0 6.2 6.2l1.6-1.15a2 2 0 0 1 2.11-.45c.78.36 1.61.6 2.46.7A2 2 0 0 1 21 16.5z" fill="#064e4b"/>
+              </svg>
+              <div>
+                <div>+91 96069 61613</div>
+                <small>Phone</small>
+              </div>
+            </a>
+
+            <a class="contact-item" href="mailto:prajnanayak936@gmail.com">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 6.5A2.5 2.5 0 015.5 4h13A2.5 2.5 0 0121 6.5v11A2.5 2.5 0 0118.5 20h-13A2.5 2.5 0 013 17.5v-11zM5 7v.01" stroke="#064e4b" stroke-width="0" fill="#064e4b"/>
+                <path d="M5.5 6h13L12 12 5.5 6z" fill="#ffffff" opacity="0.0"/>
+              </svg>
+              <div>
+                <div>prajnanayak936@gmail.com</div>
+                <small>Email</small>
+              </div>
+            </a>
+          </div>
+
+          <div style="margin-top:12px" class="muted">
+            Available for internships, collaborative projects, and design-to-code handoffs.
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title"><h3 class="h3">Quick Links</h3></div>
+          <div class="links muted" style="margin-top:6px">
+            <!-- No social URLs provided — replace/add links below if you want them visible -->
+            <div style="font-size:14px;color:#0f172a">GitHub: <em style="color:var(--muted)">Not provided</em></div>
+            <div style="font-size:14px;color:#0f172a;margin-top:6px">LinkedIn: <em style="color:var(--muted)">Not provided</em></div>
+          </div>
+        </section>
+
+        <footer>
+          © <span id="year"></span> Prajna A — Built with care
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // show initials if image fails
+    function showInitials(){
+      var p = document.getElementById('pfimg');
+      var initials = document.getElementById('initials');
+      if(initials) initials.style.display = 'flex';
+    }
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // accessibility: keyboard focus outlines
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    }, {once:true});
+  </script>
+</body>
+            </html>
